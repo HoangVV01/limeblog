@@ -3,3 +3,11 @@ packages: ["."]
 allowBuilds:
   esbuild: true
   sharp: true
+# Astro's prerender bundle imports these from dist/, outside astro's own
+# node_modules. Without a root copy, Node can pick up an incompatible one from
+# a parent directory's node_modules and fail the build.
+publicHoistPattern:
+  - cookie
+  - p-limit
+  - picomatch
+  - yaml
